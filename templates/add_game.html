@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Add Game - POKER{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Add New Game</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Game Date</label>
+                        <input type="date" class="form-control" id="date" name="date" value="{{ today }}" required>
+                    </div>
+
+                    <h5 class="mb-3">Game Results</h5>
+                    <p class="text-muted">Enter players for each position. You don't need to fill all positions.</p>
+
+                    <div class="row">
+                        {% for position in range(1, 11) %}
+                        <div class="col-md-6 mb-3">
+                            <label for="position_{{ position }}" class="form-label">
+                                {% if position == 1 %}
+                                    <i class="bi bi-trophy-fill trophy-gold"></i> 1st Place ({{ points_system[position|string] }} pts)
+                                {% elif position == 2 %}
+                                    <i class="bi bi-trophy-fill trophy-silver"></i> 2nd Place ({{ points_system[position|string] }} pts)
+                                {% elif position == 3 %}
+                                    <i class="bi bi-trophy-fill trophy-bronze"></i> 3rd Place ({{ points_system[position|string] }} pts)
+                                {% else %}
+                                    {{ position }}{{ 'th' }} Place ({{ points_system[position|string] }} pts)
+                                {% endif %}
+                            </label>
+                            <div class="input-group">
+                                <select class="form-select" id="position_{{ position }}" name="position_{{ position }}">
+                                    <option value="">-- Select Player --</option>
+                                    {% for player in players %}
+                                    <option value="{{ player }}">{{ player }}</option>
+                                    {% endfor %}
+                                </select>
+                                <input type="number" class="form-control" style="max-width: 100px;" id="rebuys_{{ position }}" name="rebuys_{{ position }}" placeholder="Rebuys" min="0" value="0">
+                            </div>
+                            <small class="text-muted">Rebuys: 0 = none</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Save Game
+                        </button>
+                        <a href="{{ url_for('manage_games') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const selects = document.querySelectorAll('select[id^="position_"]');
+    
+    function updateDropdowns() {
+        // Get all selected players
+        const selectedPlayers = new Set();
+        selects.forEach(select => {
+            if (select.value) {
+                selectedPlayers.add(select.value);
+            }
+        });
+        
+        // Update each dropdown
+        selects.forEach(select => {
+            const currentValue = select.value;
+            const options = select.querySelectorAll('option');
+            
+            options.forEach(option => {
+                if (option.value === '') {
+                    // Keep the empty option always enabled
+                    option.disabled = false;
+                } else if (option.value === currentValue) {
+                    // Keep the currently selected value enabled
+                    option.disabled = false;
+                } else if (selectedPlayers.has(option.value)) {
+                    // Disable if selected elsewhere
+                    option.disabled = true;
+                } else {
+                    // Enable if not selected anywhere
+                    option.disabled = false;
+                }
+            });
+        });
+    }
+    
+    // Add event listeners to all select elements
+    selects.forEach(select => {
+        select.addEventListener('change', updateDropdowns);
+    });
+    
+    // Initial update
+    updateDropdowns();
+});
+</script>
+{% endblock %}

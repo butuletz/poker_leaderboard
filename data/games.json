@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "date": "2026-01-20",
+    "results": {
+      "1": "Mihai",
+      "2": "Klym",
+      "3": "Andrei",
+      "4": "Lorenzo",
+      "5": "Mike",
+      "6": "Jasper",
+      "7": "Mihai",
+      "8": "Alex",
+      "9": "Andrija",
+      "10": "James"
+    }
+  },
+  {
+    "id": 2,
+    "date": "2026-01-07",
+    "results": {
+      "1": "Klym",
+      "2": "Mihai",
+      "3": "James",
+      "4": "Andrija",
+      "5": "Andrei",
+      "6": "Mike",
+      "7": "Lorenzo"
+    }
+  },
+  {
+    "id": 3,
+    "date": "2026-01-04",
+    "results": {
+      "1": "Mihai",
+      "2": "Klym",
+      "3": "Andrei",
+      "4": "Lorenzo",
+      "5": "Mike",
+      "6": "James",
+      "7": "Jasper"
+    }
+  },
+  {
+    "id": 4,
+    "date": "2025-09-24",
+    "results": {
+      "1": "James",
+      "2": "Mihai",
+      "3": "Jasper",
+      "4": "Klym",
+      "5": "Andrei",
+      "6": "Mike",
+      "7": "Lorenzo"
+    }
+  },
+  {
+    "id": 5,
+    "date": "2025-10-08",
+    "results": {
+      "1": "Andrei",
+      "2": "Mihai",
+      "3": "Lorenzo",
+      "4": "Klym",
+      "5": "Mike",
+      "6": "Jasper",
+      "7": "Andrija",
+      "8": "James",
+      "9": "Alex"
+    }
+  },
+  {
+    "id": 6,
+    "date": "2026-02-24",
+    "results": {
+      "1": "Mike",
+      "2": "Mihai",
+      "3": "Klym",
+      "4": "Jasper",
+      "5": "Lorenzo",
+      "6": "Andrei",
+      "7": "James",
+      "8": "Andrija"
+    }
+  }
+]

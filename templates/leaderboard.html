@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard - POKER{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-trophy"></i> Annual Leaderboard</h4>
+            </div>
+            <div class="card-body">
+                {% if sorted_players %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Player</th>
+                                <th class="text-end">Total Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for player, points in sorted_players %}
+                            <tr>
+                                <td class="leaderboard-position">
+                                    {% if loop.index == 1 %}
+                                        1st <i class="bi bi-trophy-fill trophy-gold"></i> 
+                                    {% elif loop.index == 2 %}
+                                        2nd <i class="bi bi-trophy-fill trophy-silver"></i>
+                                    {% elif loop.index == 3 %}
+                                        3rd <i class="bi bi-trophy-fill trophy-bronze"></i>
+                                    {% else %}
+                                        {{ loop.index }}{{ 'th' if loop.index > 3 else '' }}
+                                    {% endif %}
+                                </td>
+                                <td>{{ player }}</td>
+                                <td class="text-end"><strong>{{ points }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center my-4">No players or games recorded yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Games by Month</h5>
+            </div>
+            <div class="card-body">
+                {% if games_by_month %}
+                    {% for month, games in games_by_month %}
+                    <div class="mb-3">
+                        <h6 class="text-primary mb-2">{{ month }}</h6>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm">
+                                <tbody>
+                                    {% for game in games %}
+                                    <tr style="cursor: pointer;" onclick="window.location='{{ url_for('view_game', game_id=game.id) }}';">
+                                        <td style="width: 30%;">
+                                            <small><i class="bi bi-calendar3"></i> {{ game.date }}</small>
+                                        </td>
+                                        <td style="width: 15%;">
+                                            <small><span class="badge bg-secondary">{{ game.results|length }} players</span></small>
+                                        </td>
+                                        <td style="width: 55%;">
+                                            <small>
+                                                {% if game.results.get('1') %}
+                                                    <i class="bi bi-trophy-fill trophy-gold"></i> {{ game.results['1'] }}
+                                                {% endif %}
+                                                {% if game.results.get('2') %}
+                                                    <i class="bi bi-trophy-fill trophy-silver"></i> {{ game.results['2'] }}
+                                                {% endif %}
+                                                {% if game.results.get('3') %}
+                                                    <i class="bi bi-trophy-fill trophy-bronze"></i> {{ game.results['3'] }}
+                                                {% endif %}
+                                            </small>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="text-muted">No games recorded yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
